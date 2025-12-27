@@ -1,0 +1,224 @@
+.manual-scan-page {
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #64c8ff 0%, #c850c0 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+  color: #999;
+  font-size: 16px;
+}
+
+.scan-form-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.scan-form {
+  background: rgba(20, 20, 30, 0.6);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #64c8ff;
+}
+
+.section-description {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  margin-top: 6px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #64c8ff;
+  background: rgba(100, 200, 255, 0.05);
+  box-shadow: 0 0 20px rgba(100, 200, 255, 0.1);
+}
+
+.form-group input:disabled,
+.form-group textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 200px;
+  box-sizing: border-box;
+  line-height: 1.5;
+  color: #e0e0e0 !important;
+  background: rgba(20, 30, 50, 0.8) !important;
+}
+
+.form-group textarea::placeholder {
+  color: #999;
+}
+
+.form-group textarea:focus {
+  background: rgba(30, 40, 60, 0.9) !important;
+  color: #e0e0e0 !important;
+}
+
+.email-textarea {
+  width: 100% !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0078d4 0%, #006bcc 100%);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 120, 212, 0.3);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error {
+  display: block;
+  color: #ff6b6b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.scan-guidelines {
+  background: rgba(20, 20, 30, 0.6);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.scan-guidelines h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #64c8ff;
+}
+
+.scan-guidelines ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.scan-guidelines li {
+  padding: 8px 0;
+  color: #999;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+}
+
+.scan-guidelines li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .scan-form-container {
+    grid-template-columns: 1fr;
+  }
+
+  .scan-guidelines {
+    position: static;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .scan-form {
+    padding: 20px;
+  }
+
+  .form-group textarea {
+    min-height: 150px;
+  }
+}

@@ -1,0 +1,263 @@
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--secondary-light) 0%, var(--secondary) 100%);
+  border: 1px solid var(--secondary-lighter);
+  border-radius: 0.75rem;
+}
+
+.form-section h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--gray-300);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--secondary-lighter);
+  margin-bottom: 1rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--gray-500);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  font-weight: 500;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform var(--transition-fast);
+}
+
+.tab:hover {
+  color: var(--gray-300);
+}
+
+.tab.active {
+  color: var(--primary);
+}
+
+.tab.active::after {
+  transform: scaleX(1);
+}
+
+textarea {
+  font-family: var(--font-family);
+  background: var(--secondary-light);
+  border: 2px solid var(--secondary-lighter);
+  color: var(--white);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  resize: vertical;
+  min-height: 200px;
+  transition: all var(--transition-base);
+}
+
+textarea::placeholder {
+  color: var(--gray-600);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+}
+
+.urls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.url-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.url-item .input-wrapper {
+  flex: 1;
+}
+
+.btn-remove {
+  background: none;
+  border: 2px solid var(--critical);
+  color: var(--critical);
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-remove:hover {
+  background: rgba(255, 0, 81, 0.1);
+}
+
+.btn-add-url {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--secondary-lighter);
+  border: 2px dashed var(--primary);
+  color: var(--primary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+.btn-add-url:hover {
+  background: rgba(0, 255, 0, 0.05);
+  border-color: var(--primary-light);
+}
+
+.file-upload {
+  display: flex;
+}
+
+.upload-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 2px dashed var(--primary);
+  border-radius: 0.75rem;
+  background: rgba(0, 255, 0, 0.05);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--gray-400);
+}
+
+.upload-area:hover {
+  border-color: var(--primary-light);
+  background: rgba(0, 255, 0, 0.1);
+  color: var(--primary);
+}
+
+.upload-area p {
+  margin: 0.5rem 0 0 0;
+  font-weight: 500;
+}
+
+.upload-area span {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-top: 0.25rem;
+}
+
+.attachments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--secondary-lighter);
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--warning);
+}
+
+.attachment-item svg {
+  color: var(--warning);
+}
+
+.attachment-info {
+  flex: 1;
+}
+
+.attachment-name {
+  font-weight: 500;
+  color: var(--white);
+  font-size: 0.9375rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-size {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-section {
+    padding: 1rem;
+  }
+
+  .tabs {
+    gap: 0.5rem;
+  }
+
+  .tab {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  textarea {
+    min-height: 150px;
+  }
+
+  .upload-area {
+    padding: 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}

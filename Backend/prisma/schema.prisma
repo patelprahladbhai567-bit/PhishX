@@ -1,0 +1,241 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id           String        @id @default(uuid())
+  name         String
+  createdAt    DateTime      @default(now())
+  address      String?
+  city         String?
+  country      String?
+  email        String?
+  logo         String?
+  phone        String?
+  status       String        @default("ACTIVE")
+  updatedAt    DateTime?     @updatedAt
+  description  String?
+  domain       String?
+  integrations Integration[]
+  users        User[]
+}
+
+model User {
+  id              String        @id @default(uuid())
+  email           String        @unique
+  role            String
+  orgId           String
+  connected       Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  name            String?
+  passwordHash    String?
+  pushoverUserKey String?
+  status          String        @default("ACTIVE")
+  updatedAt       DateTime?     @updatedAt
+  integrations    Integration[]
+  scans           EmailScan[]
+  org             Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
+model Integration {
+  id             String       @id @default(uuid())
+  userId         String
+  orgId          String
+  provider       String
+  providerUserId String?
+  email          String?
+  accessToken    String?
+  refreshToken   String?
+  tokenExpiresAt DateTime?
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  org            Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@index([orgId])
+  @@index([userId])
+}
+
+model MagicLinkToken {
+  id        String   @id @default(uuid())
+  jti       String   @unique
+  orgId     String
+  userId    String
+  email     String
+  used      Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model EmailScan {
+  id                 String    @id @default(uuid())
+  userId             String
+  integrationId      String
+  provider           String
+  messageHash        String    @unique
+  from               String
+  to                 String
+  subject            String
+  body               String
+  html               String?
+  headers            Json?
+  status             String
+  riskLevel          String?
+  attachmentAnalysis Json?
+  emailDate          DateTime
+  scannedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  reportSentAt       DateTime?
+  orgId              String?
+  isInsider          Boolean?
+  vipSpoofRisk       String?
+  blocklistRisk      String?
+  domainAgeRisk      String?
+  domainAge          Int?
+  domainCreatedDate  DateTime?
+  urlScanRisk        String?
+  shortUrlRisk       String?
+  fraudDomainRisk    String?
+  spfResult          String?
+  dkimResult         String?
+  dmarcResult        String?
+  authRisk           String?
+  keywordRisk        String?
+  suggestions        Json?
+  regexRisk          String?
+  detectionScore     Json?
+  internal           Boolean   @default(false)
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([orgId])
+  @@index([integrationId])
+  @@index([riskLevel])
+  @@index([status])
+}
+
+model Alert {
+  id        String    @id @default(uuid())
+  scanId    String
+  userId    String
+  orgId     String
+  riskLevel String
+  subject   String
+  from      String
+  message   String?
+  status    String    @default("ACTIVE")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([scanId])
+  @@index([userId])
+  @@index([orgId])
+  @@index([riskLevel])
+}
+
+model CustomRule {
+  id        String   @id @default(uuid())
+  orgId     String
+  name      String
+  type      String
+  pattern   String
+  severity  String
+  action    String?  @default("FLAG")
+  isActive  Boolean  @default(true)
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orgId])
+}
+
+model RiskKeyword {
+  id        String   @id @default(uuid())
+  orgId     String
+  keyword   String
+  level     String   @default("medium")
+  wordCount Int      @default(1)
+  isActive  Boolean  @default(true)
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([orgId, keyword])
+  @@index([orgId])
+  @@index([level])
+}
+
+model HighProfileExecutive {
+  id             String   @id @default(uuid())
+  orgId          String
+  name           String
+  email          String?
+  title          String
+  matchThreshold Int      @default(80)
+  isActive       Boolean  @default(true)
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([orgId, email])
+  @@index([orgId])
+  @@index([name])
+}
+
+model Employee {
+  id        String   @id @default(uuid())
+  orgId     String
+  email     String
+  name      String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([orgId, email])
+  @@index([orgId])
+}
+
+model UrlVtScan {
+  id               String    @id @default(uuid())
+  url              String    @unique
+  analysisId       String?
+  maliciousCount   Int       @default(0)
+  suspiciousCount  Int       @default(0)
+  harmlessCount    Int       @default(0)
+  undetectedCount  Int       @default(0)
+  lastAnalysisDate DateTime?
+  isMalicious      Boolean   @default(false)
+  isSuspicious     Boolean   @default(false)
+  vtResultCached   DateTime  @default(now())
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([url])
+  @@index([isMalicious])
+}
+
+model OrgFraudDomain {
+  id          String   @id @default(uuid())
+  orgId       String
+  domain      String
+  source      String   @default("CUSTOM_RULE")
+  ruleId      String?
+  severity    String   @default("HIGH")
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([orgId, domain])
+  @@index([orgId])
+  @@index([domain])
+}
